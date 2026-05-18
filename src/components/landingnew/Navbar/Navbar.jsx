@@ -8,7 +8,7 @@ import { FaGithub } from 'react-icons/fa6';
 import { LuSearch, LuHeart, LuUser } from 'react-icons/lu';
 import { useSearch } from '../../context/SearchContext/useSearch';
 import { useOptions } from '../../context/OptionsContext/useOptions';
-import { CATEGORIES } from '../../../constants/Categories';
+import { CATEGORIES, translate } from '../../../constants/Categories';
 import { TOOLS } from '../../../constants/Tools';
 import jsIcon from '../../../assets/icons/js.svg';
 import tsIcon from '../../../assets/icons/ts.svg';
@@ -22,6 +22,9 @@ const NAV_LINKS = [
   { label: 'Tools', to: '/tools', match: '/tools' },
   { label: 'Sponsors', to: '/sponsors', match: '/sponsors' },
 ];
+
+// 翻译导航链接的显示文本
+const translateNavLabel = (label) => translate(label);
 
 const Navbar = ({ showDocs }) => {
   const stars = useStars();
@@ -121,7 +124,7 @@ const Navbar = ({ showDocs }) => {
             <div className="ln-navbar-link-highlight" ref={highlightRef} />
             {NAV_LINKS.map(({ label, to, match }) => (
               <Link key={to} className={`ln-navbar-link${isActive(match) ? ' ln-navbar-link-active' : ''}`} to={to} onMouseEnter={handleLinkHover}>
-                {label}
+                {translate(label)}
               </Link>
             ))}
           </nav>
@@ -130,9 +133,9 @@ const Navbar = ({ showDocs }) => {
         <div className="ln-navbar-right">
           {showDocs && (
             <>
-              <button className="ln-navbar-icon-btn ln-navbar-search-btn" onClick={toggleSearch} aria-label="Search">
+              <button className="ln-navbar-icon-btn ln-navbar-search-btn" onClick={toggleSearch} aria-label={translate('Search')}>
                 <LuSearch size={15} />
-                <span className="ln-navbar-search-text">Search...</span>
+                <span className="ln-navbar-search-text">{translate('Search...')}</span>
                 <kbd className="ln-navbar-kbd">/</kbd>
               </button>
 
@@ -141,13 +144,13 @@ const Navbar = ({ showDocs }) => {
                 onMouseEnter={handlePrefsEnter}
                 onMouseLeave={handlePrefsLeave}
               >
-                <button className="ln-navbar-icon-btn ln-navbar-prefs-trigger" aria-label="Preferences">
+                <button className="ln-navbar-icon-btn ln-navbar-prefs-trigger" aria-label={translate('Preferences')}>
                   <LuUser size={16} />
                 </button>
 
                 {prefsOpen && (
                   <div className="ln-navbar-prefs-menu">
-                    <span className="ln-navbar-prefs-label">Language</span>
+                    <span className="ln-navbar-prefs-label">{translate('Language')}</span>
                     <div className="ln-navbar-toggle-group">
                       <button className={`ln-navbar-toggle-item${languagePreset === 'JS' ? ' active' : ''}`} onClick={() => setLanguagePreset('JS')}>
                         <img src={jsIcon} alt="JS" width={18} height={18} />
@@ -156,7 +159,7 @@ const Navbar = ({ showDocs }) => {
                         <img src={tsIcon} alt="TS" width={18} height={18} />
                       </button>
                     </div>
-                    <span className="ln-navbar-prefs-label">Styling</span>
+                    <span className="ln-navbar-prefs-label">{translate('Styling')}</span>
                     <div className="ln-navbar-toggle-group">
                       <button className={`ln-navbar-toggle-item${stylePreset === 'CSS' ? ' active' : ''}`} onClick={() => setStylePreset('CSS')}>
                         <img src={cssIcon} alt="CSS" width={18} height={18} />
@@ -168,7 +171,7 @@ const Navbar = ({ showDocs }) => {
                     <div className="ln-navbar-prefs-divider" />
                     <Link to="/favorites" className="ln-navbar-prefs-fav" onClick={() => setPrefsOpen(false)}>
                       <LuHeart size={13} />
-                      Favorites
+                      {translate('Favorites')}
                     </Link>
                   </div>
                 )}
@@ -189,10 +192,10 @@ const Navbar = ({ showDocs }) => {
                   e.currentTarget.style.setProperty('--pro-mx', `${x}%`);
                 }}
               >
-                GET PRO
+                {translate('GET PRO')}
               </a>
               <span className="ln-navbar-browse">
-                COMMUNITY <span className="ln-navbar-soon">SOON</span>
+                {translate('COMMUNITY')} <span className="ln-navbar-soon">{translate('SOON')}</span>
               </span>
             </>
           )}
@@ -210,7 +213,7 @@ const Navbar = ({ showDocs }) => {
           <button
             className={`ln-navbar-hamburger${menuOpen ? ' open' : ''}`}
             onClick={() => setMenuOpen(o => !o)}
-            aria-label="Menu"
+            aria-label={translate('Menu')}
           >
             <span /><span /><span />
           </button>
@@ -220,11 +223,11 @@ const Navbar = ({ showDocs }) => {
           <div className="ln-navbar-mobile-menu">
             {NAV_LINKS.map(({ label, to }) => (
               <Link key={to} className="ln-navbar-mobile-link" to={to} onClick={() => setMenuOpen(false)}>
-                {label}
+                {translate(label)}
               </Link>
             ))}
             <span className="ln-navbar-mobile-link">
-              Community <span className="ln-navbar-soon">Soon</span>
+              {translate('Community')} <span className="ln-navbar-soon">{translate('Soon')}</span>
             </span>
             <a
               href={GITHUB_URL}
@@ -234,7 +237,7 @@ const Navbar = ({ showDocs }) => {
               onClick={() => setMenuOpen(false)}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                <FaGithub size={14} /> GitHub
+                <FaGithub size={14} /> {translate('GitHub')}
               </span>
               <span style={{ opacity: 0.6 }}>{formattedStars}</span>
             </a>
@@ -250,7 +253,7 @@ const Navbar = ({ showDocs }) => {
                   const slug = str => str.replace(/\s+/g, '-').toLowerCase();
                   return (
                     <div className="ln-navbar-mobile-section" key={cat.name}>
-                      <span className="ln-navbar-mobile-label">{cat.name}</span>
+                      <span className="ln-navbar-mobile-label">{translate(cat.name)}</span>
                       {cat.subcategories.map(sub => (
                         <Link
                           key={sub}
@@ -258,15 +261,15 @@ const Navbar = ({ showDocs }) => {
                           to={`/${slug(cat.name)}/${slug(sub)}`}
                           onClick={() => setMenuOpen(false)}
                         >
-                          {sub}
+                          {translate(sub)}
                         </Link>
                       ))}
                       {i === 0 && (
                         <>
-                          <span className="ln-navbar-mobile-label" style={{ marginTop: 12 }}>Tools</span>
+                          <span className="ln-navbar-mobile-label" style={{ marginTop: 12 }}>{translate('Tools')}</span>
                           {TOOLS.map(tool => (
                             <Link key={tool.id} className="ln-navbar-mobile-link" to={tool.path} onClick={() => setMenuOpen(false)}>
-                              {tool.label}
+                              {translate(tool.label)}
                             </Link>
                           ))}
                         </>

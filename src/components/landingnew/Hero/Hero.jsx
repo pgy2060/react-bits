@@ -4,6 +4,7 @@ import DotField from './DotField';
 import HeroBand from './HeroBand';
 import { FaArrowRight } from 'react-icons/fa6';
 import { LuRotateCcw } from 'react-icons/lu';
+import { translate } from '../../../constants/Categories';
 import './Hero.css';
 
 /* ── Color conversion helpers ── */
@@ -517,15 +518,15 @@ const Hero = () => {
       <div className="ln-hero-content">
         <div className="ln-hero-left">
           <Link to="/backgrounds/line-waves" className="ln-hero-tag">
-            <span className="ln-hero-tag-new" style={{ background: accentColor, color: accentFg }}>New Component</span>
-            Line Waves <FaArrowRight size={10} />
+            <span className="ln-hero-tag-new" style={{ background: accentColor, color: accentFg }}>{translate('New Component')}</span>
+            {translate('Line Waves')} <FaArrowRight size={10} />
           </Link>
-          <h1 className="ln-hero-headline"><span className="ln-hero-headline-line">React components for</span><br /><span className="ln-hero-headline-line">creative developers</span></h1>
+          <h1 className="ln-hero-headline"><span className="ln-hero-headline-line">{translate('React components for')}</span><br /><span className="ln-hero-headline-line">{translate('creative developers')}</span></h1>
           <p className="ln-hero-description">
-            Highly customizable animated components & backgrounds that drop into your project and instantly make it stand out
+            {translate('Highly customizable animated components & backgrounds that drop into your project and instantly make it stand out')}
           </p>
           <div className="ln-hero-buttons">
-            <Link to="/get-started/index" className="ln-hero-btn ln-hero-btn-primary" style={{ background: accentColor, borderColor: accentColor, color: accentFg }}>Browse Components</Link>
+            <Link to="/get-started/index" className="ln-hero-btn ln-hero-btn-primary" style={{ background: accentColor, borderColor: accentColor, color: accentFg }}>{translate('Browse Components')}</Link>
           </div>
         </div>
         <div className="ln-hero-right">
@@ -536,13 +537,13 @@ const Hero = () => {
               </div>
               <div className="ln-hero-code-titlebar-actions">
                 {hasChanges && (
-                  <button className="ln-hero-code-reset" onClick={resetProps} aria-label="Reset to defaults">
+                  <button className="ln-hero-code-reset" onClick={resetProps} aria-label={translate('Reset to defaults')}>
                     <LuRotateCcw size={14} strokeWidth={1.5} />
                   </button>
                 )}
                 <div className="ln-hero-code-dropdown" ref={dropdownRef}>
                 <button className="ln-hero-code-dropdown-trigger" onClick={toggleDropdown}>
-                  {SNIPPET_DEFS[activeSnippet].label}
+                  {translate(SNIPPET_DEFS[activeSnippet].label)}
                   <svg className={`ln-hero-code-caret${dropdownOpen ? ' open' : ''}`} width="8" height="5" viewBox="0 0 8 5" fill="none">
                     <path d="M1 1L4 4L7 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -554,7 +555,7 @@ const Hero = () => {
                       className={`ln-hero-code-dropdown-item${i === activeSnippet ? ' active' : ''}`}
                       onClick={() => { setActiveSnippet(i); setDropdownOpen(false); }}
                     >
-                      {def.label}
+                      {translate(def.label)}
                     </button>
                   ))}
                 </div>
@@ -568,7 +569,7 @@ const Hero = () => {
                 onChange={handlePropChange}
               />
             </div>
-            <p className="ln-hero-code-hint">Drag or click values to edit</p>
+            <p className="ln-hero-code-hint">{translate('Drag or click values to edit')}</p>
           </div>
         </div>
       </div>

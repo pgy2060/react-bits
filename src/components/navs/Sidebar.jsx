@@ -8,7 +8,7 @@ import { colors } from '../../constants/colors';
 
 import { useSearch } from '../context/SearchContext/useSearch';
 import { useTransition } from '../../hooks/useTransition';
-import { CATEGORIES, NEW, UPDATED } from '../../constants/Categories';
+import { CATEGORIES, NEW, UPDATED, translate } from '../../constants/Categories';
 import { componentMap } from '../../constants/Components';
 import { getSavedComponents } from '../../utils/favorites';
 
@@ -138,7 +138,7 @@ const ToolsLinks = ({ onClose }) => (
   <>
     <Separator my={4} />
     <Text color="#a6a6a6" mb={3}>
-      Tools
+      {translate('Tools')}
     </Text>
     <Flex direction="column" gap={2}>
       {TOOLS.map(tool => (
@@ -153,10 +153,10 @@ const ToolsLinks = ({ onClose }) => (
         >
           <Flex alignItems="center" gap="8px">
             <Icon as={tool.icon} boxSize={4} color={colors.accent} />
-            <span>{tool.label}</span>
+            <span>{translate(tool.label)}</span>
             {tool.comingSoon && (
               <Text as="span" fontSize="10px" color={colors.accentMuted} fontWeight={600}>
-                SOON
+                {translate('SOON')}
               </Text>
             )}
           </Flex>
@@ -170,7 +170,7 @@ const UsefulLinks = ({ onClose }) => (
   <>
     <Separator my={4} />
     <Text color="#a6a6a6" mb={3}>
-      Useful Links
+      {translate('Useful Links')}
     </Text>
     <Flex direction="column" gap={2}>
       {[
@@ -180,7 +180,7 @@ const UsefulLinks = ({ onClose }) => (
       ].map(({ to, label, external }) => (
         <Link key={to} to={to} target={external ? '_blank' : undefined} onClick={onClose} display="block" mb={2}>
           <Flex alignItems="center" gap="4px">
-            <span>{label}</span>
+            <span>{translate(label)}</span>
             <Icon as={ArrowRight} {...ARROW_ICON_PROPS} />
           </Flex>
         </Link>
@@ -312,7 +312,7 @@ const Category = memo(
     return (
       <Box>
         <Text className="category-name" mb={2} mt={isFirstCategory ? 0 : 4}>
-          {category.name}
+          {translate(category.name)}
         </Text>
         <Stack spacing={0.5} pl={4} borderLeft="1px solid #2F293A" position="relative">
           {items.map(({ sub, path, isActive, isNew, isUpdated, isFavorited }) => (
@@ -328,9 +328,9 @@ const Category = memo(
               onMouseEnter={e => onItemMouseEnter(path, e)}
               onMouseLeave={onItemMouseLeave}
             >
-              {sub}
-              {isNew && <span className="new-tag">New</span>}
-              {isUpdated && <span className="updated-tag">Updated</span>}
+              {translate(sub)}
+              {isNew && <span className="new-tag">{translate('New')}</span>}
+              {isUpdated && <span className="updated-tag">{translate('Updated')}</span>}
               {isFavorited && <Icon as={HeartIcon} color={colors.accent} boxSize={3} style={{ marginLeft: 6 }} />}
             </Link>
           ))}
@@ -532,7 +532,7 @@ const Sidebar = () => {
                 {i === 0 && (
                   <Box>
                     <Text className="category-name" mb={2} mt={4}>
-                      Tools
+                      {translate('Tools')}
                     </Text>
                     <Stack spacing={0.5} pl={4} borderLeft={`1px solid ${colors.borderSecondary}`} position="relative">
                       {TOOLS.map(tool => (
@@ -544,7 +544,7 @@ const Sidebar = () => {
                         >
                           <Flex alignItems="center" gap="6px">
                             <Icon as={tool.icon} boxSize={3.5} color={colors.accent} />
-                            <span>{tool.label}</span>
+                            <span>{translate(tool.label)}</span>
                           </Flex>
                         </Link>
                       ))}
